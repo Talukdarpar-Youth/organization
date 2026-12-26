@@ -19,7 +19,7 @@ $('.hero').onmouseenter=()=>clearInterval(t);$('.hero').onmouseleave=play;go(0);
 // values
 D.values.forEach(v=>{const d=el('div','v');const ic=el('i','',v[0]);ic.style.background=v[3];d.append(ic,el('b','',v[1]),el('p','',v[2]));$('#vals').append(d)});
 // committee
-const C=D.committee,P=C[0];$('#pAv').replaceWith(Object.assign(avatar(P[0],'images/president.jpg'),{id:'pAv'}));$('#pName').textContent=P[0];$('#pRole').textContent=P[1];$('#pPh').textContent=fm(P[4]);$('#pCall').href='tel:'+tl(P[4]);$('#pWa').href=wa(P[4]);
+const C=D.committee,P=C[0];$('#pAv').replaceWith(Object.assign(avatar(P[0],'images/committee/president.jpg'),{id:'pAv'}));$('#pName').textContent=P[0];$('#pRole').textContent=P[1];$('#pPh').textContent=fm(P[4]);$('#pCall').href='tel:'+tl(P[4]);$('#pWa').href=wa(P[4]);
 let cf='সব';const cq=$('#cq');
 ['সব','শীর্ষ নেতৃত্ব','সাংগঠনিক ও অর্থ','বিভাগীয় সম্পাদক'].forEach(v=>{const b=el('button','',v);b.setAttribute('aria-pressed',v==='সব');b.onclick=()=>{cf=v;[...$('#cf').children].forEach(x=>x.setAttribute('aria-pressed',x===b));cdraw()};$('#cf').append(b)});
 function cdraw(){const k=cq.value.trim();$('#cg').replaceChildren(...C.slice(1).filter(m=>(cf==='সব'||m[2]===cf)&&(m[0]+m[1]+m[2]+nm(m[4]||'')+bn(nm(m[4]||''))+(m[4]||'')).includes(k)).map(m=>{const d=el('div','cc'),h=el('div','h'),w=el('div');w.append(el('b','',m[0]),el('small','',m[1]));h.append(avatar(m[0],m[3]),w);const r=el('div','r');r.append(el('span','tg',m[2]),el('b','',fm(m[4])));const bt=el('div','btns');const a=el('a','','কল');a.href='tel:'+tl(m[4]);const g=el('a','','হোয়াটসঅ্যাপ');g.href=wa(m[4]);g.target='_blank';g.rel='noopener';bt.append(a,g);d.append(h,r,bt);return d}))}
@@ -30,8 +30,8 @@ function mdraw(){const k=mq.value.trim();$('#mg').replaceChildren(...M.map((m,x)
 mq.oninput=mdraw;mdraw();
 // photo grids / videos
 const caps=['ঈদের আনন্দে সবার মুখে হাসি','ঈদের জামাতে অংশ নেওয়া মুসল্লিরা','ঈদের দিনের শিশুরা','দাদার সাথে দুই শিশু','সবাই মিলে অপেক্ষায়','অনুষ্ঠানে অতিথিদের আলোচনা','খেলার মাঠে সবাই','প্যান্ডেলের নিচে একসাথে','ঈদের দিনের দলগত ছবি','আনন্দে এক ফ্রেমে','আনন্দের একটি মুহূর্ত','ঈদের স্মৃতি'];
-caps.forEach((c,n)=>{const f=el('figure'),im=el('img');im.src='images/p'+(n%8+1)+'.svg';im.alt=c;f.append(im,el('figcaption','',c));$('#eidPh').append(f)});
-[['#eidV',['ঈদের দিনের খেলাধুলা: ভিডিও ১','ঈদের দিনের খেলাধুলা: ভিডিও ২'],[4,2]],['#yV',['ভিডিও ১: অনুষ্ঠানের মুহূর্ত','ভিডিও ২: যুব র‍্যালি ও আলোচনা সভা'],[8,6]]].forEach(([s,t,p])=>t.forEach((c,n)=>{const w=el('div'),v=el('figure','vid'),im=el('img');im.src='images/p'+p[n]+'.svg';im.alt='';v.append(im,el('figcaption','',c));const a=el('a','','YouTube-এ দেখুন ↗');a.href='#';a.style.position='static';a.style.display='inline-block';w.append(v,a);w.style.paddingBottom='8px';$(s).append(w)}));
+caps.forEach((c,n)=>{const f=el('figure'),im=el('img');im.src='images/placeholders/p'+(n%8+1)+'.svg';im.alt=c;f.append(im,el('figcaption','',c));$('#eidPh').append(f)});
+[['#eidV',['ঈদের দিনের খেলাধুলা: ভিডিও ১','ঈদের দিনের খেলাধুলা: ভিডিও ২'],[4,2]],['#yV',['ভিডিও ১: অনুষ্ঠানের মুহূর্ত','ভিডিও ২: যুব র‍্যালি ও আলোচনা সভা'],[8,6]]].forEach(([s,t,p])=>t.forEach((c,n)=>{const w=el('div'),v=el('figure','vid'),im=el('img');im.src='images/placeholders/p'+p[n]+'.svg';im.alt='';v.append(im,el('figcaption','',c));const a=el('a','','YouTube-এ দেখুন ↗');a.href='#';a.style.position='static';a.style.display='inline-block';w.append(v,a);w.style.paddingBottom='8px';$(s).append(w)}));
 // gallery
 const items=D.gallery.map(g=>({t:g[0],c:g[1],y:g[2],d:'সাল: '+g[2],img:g[3],pos:g[4]||''}));
 let gc='সবগুলো',gy='সবগুলো';const gq=$('#gq');
